@@ -59,6 +59,113 @@
   --fb:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --fm:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   LYS UDGAVE
+
+   Programmet er mørkt, fordi det bruges i en vogn. Men planen
+   printes på hvidt papir, og nogen sidder i et oplyst kontor —
+   derfor en omskifter, ikke et nyt program.
+
+   Reglen er: ingen farve står to gange. Hver eneste mørke tone,
+   der før stod skrevet ind i en regel, har fået et navn her, og
+   den lyse udgave svarer på de samme navne. Ellers ville de to
+   udgaver skride fra hinanden, hver gang der blev rettet ét sted.
+
+   Papiret røres ikke. Tegningen og printet har altid været hvidt,
+   og de farver står uden for det her sæt.
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --laerred:#0b0e13;
+  /* Gitterprikkerne er hvide på mørk bund. På lys bund kan hvidt
+     ikke ses, og så står «Ret op» uden hjælpelinjer at sigte efter. */
+  --gitterprik:rgba(255,255,255,.055);
+  --gitterprik2:rgba(255,255,255,.07);
+  --felt-fyldt:#141c18;
+  --felt-fyldt-kant:#2f4a3d;
+  --felt-ok:#14201a;
+  --felt-ok-kant:#2f7a52;
+  --felt-laast:#1d1d1d;
+  --spor-fyldt:#1a1711;
+  --spor-kant:#4a3f2b;
+  --spor-boks:#2b2417;
+  --besked:#2a2416;
+  --besked2:#3a2f12;
+  --fp-bund:#1a1a1a;
+  --fp-linje:#3a3a3a;
+  --fp-hoved:#242424;
+  --fp-net:#303030;
+  --fp-net2:#1f1f1f;
+  --noegle:#2e2e2e;
+  --noegle-kant:#4a4a4a;
+  --noegle-tom:#454545;
+  --vc-ind:#24384f;
+  --vc-ud:#4a2626;
+  --vc-har:#121821;
+  --vc-silent:#15181e;
+  --vc-silent-kant:#3a3f48;
+  --vc-brudt:#1b1314;
+  --vc-brudt-kant:#5a2a2a;
+  --vc-arvet:#121a16;
+  --aes:#2b4a63;
+  --slet-bund:#3a1c1c;
+  --chip-bund:#11161d;
+  --tip-bund:#0d1219;
+  --trin-tom:#2b3138;
+  --etiket:#333a45;
+  --fokus:#24486f;
+}
+body.lys{
+  --bg:#f3f5f8; --panel:#ffffff; --panel2:#e9edf2; --line:#d2d8e0;
+  --text:#14181d; --dim:#55606d;
+  /* Paa hvidt skal man laengere ned i tonen end man skal op paa
+     sort. #848f9c saa rigtigt ud ved siden af den moerke udgave,
+     men gav 3,3 i kontrast paa hvid bund - og saa kunne de
+     inaktive faner i bunden af telefonen ikke laeses. */
+  --faint:#646f7d;
+  /* Signalfarverne skal kunne ses på hvidt. De lyse toner fra den
+     mørke udgave forsvinder på papirhvid, så de er mørknet lige
+     så meget, som der skal til — og ikke mere, for de skal stadig
+     kunne kendes fra hinanden på en meters afstand. */
+  --video:#d32f2f; --lyd:#b57214; --intercom:#19875a; --net:#1d64c4;
+  --laerred:#e7ebf0;
+  --gitterprik:rgba(20,30,45,.10);
+  --gitterprik2:rgba(20,30,45,.13);
+  --felt-fyldt:#eaf5ee;
+  --felt-fyldt-kant:#8fc3a8;
+  --felt-ok:#e0f2e7;
+  --felt-ok-kant:#3e9a69;
+  --felt-laast:#e4e6ea;
+  --spor-fyldt:#fbf3e2;
+  --spor-kant:#d4b877;
+  --spor-boks:#f6eedd;
+  --besked:#fdf6e3;
+  --besked2:#f3e4b8;
+  --fp-bund:#f2f3f5;
+  --fp-linje:#c9ced6;
+  --fp-hoved:#e6e8ec;
+  --fp-net:#dfe3e9;
+  --fp-net2:#eceff3;
+  --noegle:#e9ebef;
+  --noegle-kant:#b9bfc8;
+  --noegle-tom:#cfd4db;
+  --vc-ind:#dbe8f6;
+  --vc-ud:#f7dede;
+  --vc-har:#eaf0f7;
+  --vc-silent:#eef0f3;
+  --vc-silent-kant:#b6bcc6;
+  --vc-brudt:#fbe6e6;
+  --vc-brudt-kant:#d98a8a;
+  --vc-arvet:#e7f3ec;
+  --aes:#d6e7f4;
+  --slet-bund:#fae3e3;
+  --chip-bund:#edf0f4;
+  --tip-bund:#eef1f5;
+  --trin-tom:#c8cdd4;
+  --etiket:#b4bbc5;
+  --fokus:#cfe0f3;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--text);font:13px/1.45 var(--fb)}
@@ -95,12 +202,12 @@ body.mobile .vers{display:none}
 .hbtn:hover{color:var(--text);border-color:var(--faint)}
 .hbtn:disabled{opacity:.4;cursor:default}
 
-#stage{grid-row:3;position:relative;overflow:auto;background:#0b0e13;padding:26px}
+#stage{grid-row:3;position:relative;overflow:auto;background:var(--laerred);padding:26px}
 #side{grid-row:3;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px}
 
 #tabbar{grid-row:2;grid-column:1/3;display:flex;align-items:flex-end;gap:2px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 14px;overflow-x:auto}
 .tab{display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);border-bottom:none;border-radius:7px 7px 0 0;padding:7px 8px 7px 13px;cursor:pointer;color:var(--dim);white-space:nowrap;margin-bottom:-1px}
-.tab.on{background:var(--paper);color:#1d1d1d;border-color:var(--paper)}
+.tab.on{background:var(--paper);color:var(--felt-laast);border-color:var(--paper)}
 .tab .tname{font-size:12.5px;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .tab.on .tname{cursor:text}
 .tab .tx{border:none;background:none;color:inherit;opacity:.45;cursor:pointer;font-size:11px;padding:1px 3px;border-radius:3px;line-height:1}
@@ -118,7 +225,7 @@ body.mobile .vers{display:none}
 .srcbox{background:#e9c440;border:1px solid #bd9a2c}
 .dstbox{background:#6d8764;border:1px solid #4c6245;color:#f3f7f1}
 .boxname{font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:.05em;line-height:1.2;overflow-wrap:anywhere;word-break:break-word}
-.srcbox .boxname{color:#2b2417}
+.srcbox .boxname{color:var(--spor-boks)}
 .boxsub{font-family:var(--fm);font-size:9.5px;opacity:.65;margin-top:3px}
 .rows{padding:4px 14px;min-width:0;position:relative}
 
@@ -137,7 +244,7 @@ body.mobile .vers{display:none}
 .chb{font-family:var(--fm);font-size:8px;font-weight:500;background:#b18cff;color:#fff;border-radius:3px;padding:0 3px;margin-right:5px;line-height:1.5}
 .cloud{font-family:var(--fd);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#5c5c5c;background:var(--paper);border:1px solid #b4b4b4;border-radius:14px;padding:1px 13px;cursor:text;white-space:nowrap}
 .cloud:hover{border-color:#0a5bd3;color:#0a5bd3}
-.ch{display:flex;align-items:center;min-height:17px;padding-left:14px;color:#3a3a3a;flex-wrap:wrap;row-gap:1px}
+.ch{display:flex;align-items:center;min-height:17px;padding-left:14px;color:var(--fp-linje);flex-wrap:wrap;row-gap:1px}
 .ch .wire{border-top-width:1.1px;border-top-color:currentColor}
 .ch .wire{border-top-color:currentColor}
 .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-right:7px;cursor:pointer;border:1px solid rgba(0,0,0,.25)}
@@ -159,7 +266,7 @@ body.planview .bus,body.planview #bFoldAll{display:none}
 body.planview #stage{grid-column:1/2}
 body.planview #crumbs{flex:0 1 auto;max-width:230px}
 body.planview #plan{display:block}
-body.planview #stage{background:#0b0e13;padding:16px}
+body.planview #stage{background:var(--laerred);padding:16px}
 
 
 
@@ -389,23 +496,23 @@ body.mobile .fpanel .pnet{gap:3px 10px}
 
 
 /* grafisk intercom-panel */
-.fpanel{background:#1a1a1a;border:1px solid #3a3a3a;border-radius:7px;padding:0;
+.fpanel{background:var(--fp-bund);border:1px solid var(--fp-linje);border-radius:7px;padding:0;
  box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.fpanel .phead{display:flex;align-items:baseline;gap:9px;padding:8px 11px 7px;background:#242424;
- border-bottom:1px solid #3a3a3a;border-radius:6px 6px 0 0}
+.fpanel .phead{display:flex;align-items:baseline;gap:9px;padding:8px 11px 7px;background:var(--fp-hoved);
+ border-bottom:1px solid var(--fp-linje);border-radius:6px 6px 0 0}
 .fpanel .pname{font-family:var(--fd);font-weight:700;font-size:13px;letter-spacing:.06em;
  text-transform:uppercase;color:#f2f2f2;cursor:move}
 .fpanel .paddr{margin-left:auto;font-family:var(--fm);font-size:10px;color:#9aa4b0;white-space:nowrap}
 .fpanel .pkeys{padding:8px;display:flex;flex-direction:column;gap:6px}
 .prow2{display:flex;gap:6px}
-.pkey{flex:1;min-width:0;background:var(--kc,#2e2e2e);border:1px solid #4a4a4a;border-radius:4px;
+.pkey{flex:1;min-width:0;background:var(--kc,var(--noegle));border:1px solid var(--noegle-kant);border-radius:4px;
  color:#fff;font:11px/1.2 var(--fb);padding:9px 3px 8px;cursor:pointer;height:42px;
  display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .pkey span{display:block;max-height:100%;overflow:hidden;overflow-wrap:anywhere}
 .pkey:hover{border-color:#8fb7ff}
 .pkedit{width:100%;min-width:0;background:#fff;color:#111;border:1.5px solid #0a5bd3;border-radius:3px;
  padding:2px 4px;font:11px var(--fb);text-align:center}
-.pkey.tom{background:#242424;border-style:dashed;border-color:#454545}
+.pkey.tom{background:var(--fp-hoved);border-style:dashed;border-color:var(--noegle-tom)}
 .fpanel .pnote{padding:0 11px 9px;font-family:var(--fm);font-size:10px;color:#9aa4b0}
 /* redigering */
 .pkrow{display:flex;align-items:center;gap:7px;padding:3px 2px}
@@ -427,7 +534,7 @@ body.mobile .fpanel .pnet{gap:3px 10px}
 
 .fpanel .palias{margin-left:auto;font-family:var(--fm);font-size:10px;color:#9aa4b0;white-space:nowrap}
 .fpanel .pnet{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 11px 2px;
- border-bottom:1px solid #303030;background:#1f1f1f}
+ border-bottom:1px solid var(--fp-net);background:var(--fp-net2)}
 .pnf{font-family:var(--fm);font-size:9.5px;color:#cfd6de;white-space:nowrap}
 .pnf em{font-style:normal;color:#7e8996;margin-right:5px;text-transform:uppercase;letter-spacing:.05em}
 @media print{
@@ -613,13 +720,13 @@ body.mobile .portcol .port,body.mobile .port.freq,body.mobile .port.kam{padding:
 
 
 #fastbesked,#cubesked{position:fixed;left:8px;right:8px;bottom:70px;z-index:9600;
- background:#2a2416;border:1px solid #6b5418;color:#e8c46a;border-radius:10px;
+ background:var(--besked);border:1px solid #6b5418;color:#e8c46a;border-radius:10px;
  padding:11px 38px 11px 13px;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #cubesked b{color:#f3d58a}
 #cubesked button,#fastbesked button.x{position:absolute;top:6px;right:6px;background:transparent;
  border:none;color:#e8c46a;font-size:16px;padding:6px 9px;cursor:pointer}
 #fastbesked{padding:11px 38px 11px 13px}
-#fastbesked #fastskift{position:static;display:block;margin-top:8px;background:#3a2f12;
+#fastbesked #fastskift{position:static;display:block;margin-top:8px;background:var(--besked2);
  border:1px solid #8a6a1c;color:#f3d58a;border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer}
 @media print{#cubesked{display:none}}
 
@@ -692,12 +799,12 @@ body.mobile .audslot{width:30px}
  background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 0;
  text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}
 .kamtype:hover{color:var(--text);border-color:var(--dim)}
-.kamtype.aes{color:var(--net);border-color:#2b4a63}
+.kamtype.aes{color:var(--net);border-color:var(--aes)}
 .port.kam.udgaaet{opacity:.42}
 .port.kam.udgaaet .plabel{text-decoration:line-through;background:transparent;border-style:dashed;cursor:not-allowed}
 .port.kam.udgaaet .kamtype{text-decoration:line-through}
 .kamnote{margin:2px 8px 6px;padding:5px 9px;border-radius:7px;font-size:11px;
- background:rgba(90,140,190,.12);border:1px solid #2b4a63;color:#9fc4e4}
+ background:rgba(90,140,190,.12);border:1px solid var(--aes);color:#9fc4e4}
 /* kameraet har også typen (mic/line eller AES) ved siden af nummeret */
 body.mobile .port.kam{grid-template-columns:34px 48px 14px minmax(0,1fr) 34px 34px 32px;gap:3px}
 body.mobile .port.kam>.plabel{min-width:0}
@@ -753,7 +860,7 @@ body.mobile .port.freq [data-pdel]{display:none}
 
 /* forklaringsboble */
 #tipbox{position:fixed;display:none;z-index:10000;pointer-events:none;max-width:290px;
- background:#0d1219;color:var(--text);border:1px solid var(--line);border-radius:7px;
+ background:var(--tip-bund);color:var(--text);border:1px solid var(--line);border-radius:7px;
  padding:7px 10px;font:12px/1.45 var(--fb);box-shadow:0 8px 22px rgba(0,0,0,.55)}
 @media print{#tipbox{display:none!important}}
 
@@ -765,11 +872,11 @@ body.mobile .port.freq [data-pdel]{display:none}
 .guide.v{top:0;bottom:0;width:1px;box-shadow:0 0 5px var(--lyd)}
 .guide.h{left:0;right:0;height:1px;box-shadow:0 0 5px var(--lyd)}
 .devcanvas.snap{background-image:
- radial-gradient(circle at 1px 1px, rgba(255,255,255,.055) 1px, transparent 0);
+ radial-gradient(circle at 1px 1px, var(--gitterprik) 1px, transparent 0);
  background-size:20px 20px}
 .sharebtn.on{background:rgba(63,217,156,.14);border-color:var(--intercom);color:var(--intercom)}
 .bcanvas.snap{background-image:
- radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0);
+ radial-gradient(circle at 1px 1px, var(--gitterprik2) 1px, transparent 0);
  background-size:20px 20px}
 
 /* symbolvinduet */
@@ -798,7 +905,7 @@ body.oplview #sheet,body.oplview #tabbar,body.oplview #plan,
 body.oplview #blocks,body.oplview #archive,
 body.oplview .bus,body.oplview #bFoldAll{display:none}
 body.oplview #oplaeg{display:block}
-body.oplview #stage{grid-column:1/2;background:#0b0e13;padding:16px}
+body.oplview #stage{grid-column:1/2;background:var(--laerred);padding:16px}
 body.oplview #side,body.oplview #sideknap{display:none}
 
 .oplramme{max-width:1500px;margin:0 auto}
@@ -978,7 +1085,7 @@ body.oplview #side,body.oplview #sideknap{display:none}
 #oplaeg .mini{opacity:1;border:1px solid var(--line);border-radius:5px;
   padding:3px 9px;font-size:11.5px;margin-left:5px}
 #oplaeg .mini:hover{background:var(--panel2);color:var(--text)}
-#oplaeg .mini.oplfjern:hover{background:#3a1c1c;color:#e07a7a;border-color:#5a2a2a}
+#oplaeg .mini.oplfjern:hover{background:var(--slet-bund);color:#e07a7a;border-color:var(--vc-brudt-kant)}
 .oplmaerke{font-family:var(--fm);font-size:10px;text-transform:uppercase;
   letter-spacing:.07em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);
   color:var(--dim)}
@@ -988,7 +1095,7 @@ body.oplview #side,body.oplview #sideknap{display:none}
 .bnode.nice{opacity:.52;border-style:dashed!important}
 .bnode.nice .bpic{opacity:.7}
 .bcanvas.kunneed .bnode.nice{display:none}
-body.archview #stage{grid-column:1/2;background:#0b0e13;padding:16px}
+body.archview #stage{grid-column:1/2;background:var(--laerred);padding:16px}
 
 .archwrap{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
 .archlist{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
@@ -1088,7 +1195,7 @@ body.archview #stage{grid-column:1/2;background:#0b0e13;padding:16px}
 body.blockview #sheet,body.blockview #tabbar,
 body.blockview .bus,body.blockview #bFoldAll{display:none}
 body.blockview #blocks{display:block}
-body.blockview #stage{grid-column:1/2;background:#0b0e13;padding:14px}
+body.blockview #stage{grid-column:1/2;background:var(--laerred);padding:14px}
 
 .blockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .btabs{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px}
@@ -1178,6 +1285,12 @@ body.blockview #stage{grid-column:1/2;background:#0b0e13;padding:14px}
 .domtabs{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px}
 .domtab{background:none;border:none;color:var(--dim);border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px}
 .domtab.on{background:var(--panel2);color:var(--text);font-weight:600}
+/* Fanen kan flyttes. Markøren siger det, før man prøver. */
+.domtab{cursor:grab;touch-action:none;user-select:none}
+.domtab:active{cursor:grabbing}
+.domtab.traekkes{opacity:.6;background:var(--panel2);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.domtab.domnul{cursor:pointer;color:var(--faint);padding:7px 11px;font-size:14px}
+.domtab.domnul:hover{color:var(--text)}
 .planadd{margin-left:auto}
 .planadd select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font:inherit;cursor:pointer}
 .newsbadge{background:rgba(63,217,156,.13);border:1px solid var(--intercom);color:var(--intercom);
@@ -1246,7 +1359,7 @@ body.kunoplaeg .kunmark{display:inline-flex}
  opacity:.1;pointer-events:none}
 .retfolk{display:flex;gap:4px;flex:none;max-width:40%;overflow:hidden}
 .retchip{font-family:var(--fm);font-size:9px;letter-spacing:.04em;text-transform:uppercase;
- background:var(--ret);color:#11161d;font-weight:700;border-radius:20px;padding:3px 7px;
+ background:var(--ret);color:var(--chip-bund);font-weight:700;border-radius:20px;padding:3px 7px;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}
 .devhead{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
 .devnames{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -1296,14 +1409,14 @@ body.kunoplaeg .kunmark{display:inline-flex}
 .plabel{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);
  border-radius:5px;padding:5px 7px;font:12px var(--fb)}
 .plabel:focus,.pnum:focus{outline:none;border-color:var(--intercom)}
-.port.set .plabel{border-color:#2f4a3d;background:#141c18}
+.port.set .plabel{border-color:var(--felt-fyldt-kant);background:var(--felt-fyldt)}
 /* ── Lydkanaler i et videosignal ───────────────────────────────
    Knappen sidder i linjen, listen folder ud under den. */
 .audbtn{font-family:var(--fm);font-size:9.5px;letter-spacing:.02em;min-width:22px}
 /* Er der skrevet lyd på signalet, står tallet fremme hele tiden – så kan man
    se hvilke signaler der er beskrevet, uden at køre musen hen over dem. */
 .port .audbtn.har,.port:hover .audbtn.har{opacity:1;color:var(--lyd)}
-.audbtn.on,.port .audbtn.on,.port:hover .audbtn.on{opacity:1;color:#11161d;
+.audbtn.on,.port .audbtn.on,.port:hover .audbtn.on{opacity:1;color:var(--chip-bund);
  background:var(--lyd);border-radius:4px}
 .audlist{margin:1px 0 6px 22px;width:calc(100% - 22px);border-left:2px solid var(--lyd);
  padding:4px 0 5px 8px;background:rgba(255,182,72,.05);border-radius:0 6px 6px 0}
@@ -1313,7 +1426,7 @@ body.kunoplaeg .kunmark{display:inline-flex}
 .audl{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);
  border-radius:5px;padding:4px 7px;font:11.5px var(--fb)}
 .audl:focus,.audn:focus{outline:none;border-color:var(--intercom)}
-.aud.set .audl{border-color:#4a3f2b;background:#1a1711}
+.aud.set .audl{border-color:var(--spor-kant);background:var(--spor-fyldt)}
 .aud.fresh .audl{border-color:var(--ret,var(--lyd));box-shadow:0 0 0 1px var(--ret,var(--lyd))}
 .aud .pby{right:76px}
 .audadd{font-size:10px;margin:2px 0 0 2px}
@@ -1343,10 +1456,10 @@ body.kunoplaeg .kunmark{display:inline-flex}
 /* En plads der skrives fra tegningen kan ikke rettes her – der er kun ét
    sted at skrive teksten, og det er i tegningen. */
 .plabel.fast,.audl.fast{display:flex;align-items:center;gap:6px;cursor:default;
- background:rgba(63,217,156,.07);border-color:#2f4a3d;color:var(--text)}
-.plabel.fast{flex:1;min-width:0;border:1px solid #2f4a3d;border-radius:5px;padding:5px 7px;
+ background:rgba(63,217,156,.07);border-color:var(--felt-fyldt-kant);color:var(--text)}
+.plabel.fast{flex:1;min-width:0;border:1px solid var(--felt-fyldt-kant);border-radius:5px;padding:5px 7px;
  font:12px var(--fb);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.audl.fast{flex:1;min-width:0;border:1px solid #2f4a3d;border-radius:5px;padding:4px 7px;
+.audl.fast{flex:1;min-width:0;border:1px solid var(--felt-fyldt-kant);border-radius:5px;padding:4px 7px;
  font:11.5px var(--fb);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fastmaerke{flex:none;width:10px;font-size:0;color:transparent;line-height:0;opacity:.8;
  margin-right:2px;display:inline-flex;align-items:center;justify-content:center}
@@ -1397,14 +1510,14 @@ body.kunoplaeg .kunmark{display:inline-flex}
 .sporknap:hover{color:#8a5a00;border-color:var(--lyd);background:#fff7e8}
 @media print{.sporknap{display:none!important}}
 .audlist.bundet{border-left-color:var(--intercom);background:rgba(63,217,156,.05)}
-.audlist.bundet .aud.set .audl{border-color:#2f4a3d;background:#141c18}
+.audlist.bundet .aud.set .audl{border-color:var(--felt-fyldt-kant);background:var(--felt-fyldt)}
 /* Listen er en flex-kolonne med en højdegrænse. Flex-børn krymper som
    standard, så med mange bunker blev hver enkelt mast ned til en stribe –
    og fordi bunken klipper sit indhold, stod bjælkerne tomme. De skal
    beholde deres højde og lade listen rulle i stedet. */
 /* Gruppen er bundet på den side, pilen ikke længere peger. Vi skjuler det
    ikke – man skal kunne se det og slippe det. */
-.bindanden{background:rgba(255,182,72,.08);border:1px solid #4a3f2b;border-radius:8px;
+.bindanden{background:rgba(255,182,72,.08);border:1px solid var(--spor-kant);border-radius:8px;
  padding:9px 11px;margin-bottom:10px;font-size:12px;line-height:1.6}
 .bindanden b{display:block;font-size:11px;font-family:var(--fm);letter-spacing:.08em;
  text-transform:uppercase;color:var(--lyd);margin-bottom:3px}
@@ -1486,13 +1599,13 @@ body.kunoplaeg .kunmark{display:inline-flex}
 .vcret{width:38px;flex:none;background:var(--bg);border:1px solid var(--line);
  border-radius:5px;padding:4px 0;cursor:pointer;
  font:700 9px var(--fm);letter-spacing:.06em;color:var(--dim)}
-.vcrad.ind .vcret{color:var(--net);border-color:#24384f}
-.vcrad.ud .vcret{color:var(--video);border-color:#4a2626}
+.vcrad.ind .vcret{color:var(--net);border-color:var(--vc-ind)}
+.vcrad.ud .vcret{color:var(--video);border-color:var(--vc-ud)}
 .vcret:hover{border-color:var(--dim);color:var(--text)}
 .vcnavn{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);
  border-radius:5px;padding:5px 7px;font:12px var(--fb)}
 .vcnavn:focus,.vcnr:focus{outline:none;border-color:var(--intercom)}
-.vcrad.har .vcnavn{border-color:#2f4a3d;background:#141c18}
+.vcrad.har .vcnavn{border-color:var(--felt-fyldt-kant);background:var(--felt-fyldt)}
 .vcbibm{flex:none;font-family:var(--fm);font-size:9px;color:var(--faint);
  background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px;
  max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1513,7 +1626,7 @@ body.kunoplaeg .kunmark{display:inline-flex}
 .vcrad .mini{opacity:.5}
 .vcrad:hover .mini{opacity:1}
 .vcrad .mini:hover{background:var(--panel2);color:var(--text)}
-.vcrad .vcx:hover{background:#3a1c1c;color:var(--video)}
+.vcrad .vcx:hover{background:var(--slet-bund);color:var(--video)}
 /* På telefonen er rækken for smal til fem knapper. Dér er det ⋯-arket,
    der bærer dem – præcis som på resten af planen. */
 body.mobile .vcrad .mini:not(.rowmenu){display:none!important}
@@ -1545,19 +1658,19 @@ body.mobile .vcrad .mini:not(.rowmenu){display:none!important}
  padding:3px 6px;border-radius:4px;cursor:pointer;text-align:left;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcsrc:hover{border-color:var(--dim);color:var(--text)}
-.vcsrc.har{border-style:solid;border-color:#24384f;color:var(--net);background:#121821}
-.vcrad.ud .vcsrc.har{border-color:#4a3f2b;color:var(--lyd);background:#1a1711}
+.vcsrc.har{border-style:solid;border-color:var(--vc-ind);color:var(--net);background:var(--vc-har)}
+.vcrad.ud .vcsrc.har{border-color:var(--spor-kant);color:var(--lyd);background:var(--spor-fyldt)}
 /* Silent er en tilstand – den skal se ud som et VALG, ikke som et tomt
    felt. Derfor fuld ramme og egen farve, ikke grå streg. */
-.vcsrc.silent{border-style:solid;border-color:#3a3f48;color:var(--dim);
- background:#15181e;font-style:normal}
+.vcsrc.silent{border-style:solid;border-color:var(--vc-silent-kant);color:var(--dim);
+ background:var(--vc-silent);font-style:normal}
 /* Peger kilden på noget, der er slettet, skal det kunne ses uden at man
    åbner den. Ellers står der et navn, der ikke findes mere. */
-.vcsrc.brudt{border-style:solid;border-color:#5a2a2a;color:var(--video);background:#1b1314}
+.vcsrc.brudt{border-style:solid;border-color:var(--vc-brudt-kant);color:var(--video);background:var(--vc-brudt)}
 /* Arvet fra ind-containeren: det STÅR der, men det er ikke sat her. Derfor
    en stiplet, dæmpet ramme – man skal kunne se at det ikke er ens eget
    valg, uden at det ser ud som om der mangler noget. */
-.vcsrc.arvet{border-style:dotted;border-color:#2f4a3d;color:#7fae98;background:#121a16}
+.vcsrc.arvet{border-style:dotted;border-color:var(--felt-fyldt-kant);color:#7fae98;background:var(--vc-arvet)}
 .vcsrc.arvet.silent{border-style:solid}
 .vcsporrad.arvet .audl{border-style:dashed}
 .vckopi{flex:none}
@@ -1610,7 +1723,7 @@ body.mobile .vcrad .mini:not(.rowmenu){display:none!important}
  border:1px solid var(--line);color:var(--text);font-size:12px;padding:2px 6px;
  border-radius:3px}
 .vcsporrad .audn:focus,.vcsporrad .audl:focus{outline:none;border-color:var(--intercom)}
-.vcsporrad.har .audl{border-color:#2f4a3d;background:#141c18}
+.vcsporrad.har .audl{border-color:var(--felt-fyldt-kant);background:var(--felt-fyldt)}
 .vcsporrad.silent .audl{color:var(--faint)}
 
 /* ── Vælgeren ────────────────────────────────────────────────────
@@ -1767,7 +1880,7 @@ body.mobile .audn{width:54px;font-size:9px}
      står der jo – og de larmer bare i en i forvejen tæt tegning. */
   .bindknap,.bindplads,.audmaerke,.fastmaerke,.bindikon{display:none!important}
   .audbind{color:#555}
-  .plabel.fast,.audl.fast{background:none;border-color:#cfcfcf;color:#1d1d1d}
+  .plabel.fast,.audl.fast{background:none;border-color:#cfcfcf;color:var(--felt-laast)}
 }
 
 /* En rettelse fra en kollega får hans farve – både på linjen og på kortet */
@@ -1820,7 +1933,41 @@ body.mobile .laasknap{min-height:34px}
 .tick input{width:15px;height:15px;accent-color:#3fd99c;cursor:pointer}
 .tick.t2 input{accent-color:#5ea3ff}
 .tickgap{width:20px;flex:none}
-.port.ok .plabel{border-color:#2f7a52;background:#14201a}
+.port.ok .plabel{border-color:var(--felt-ok-kant);background:var(--felt-ok)}
+
+/* ── Farver på linjerne ───────────────────────────────────────
+   Bjælken yderst til venstre siger, hvor langt man er. Den står
+   uden for feltet, så den kan læses ned ad hele kortet som én
+   søjle — et farvet felt ville man skulle læse linje for linje.
+
+   Nummerbrikken siger, hvad signalet ER. Farven kommer fra
+   ordlisten og lægges på som --art af den, der tegner linjen. */
+.port{padding-left:12px}
+.port::after{content:'';position:absolute;left:0;top:2px;bottom:2px;width:4px;
+  border-radius:2px;background:var(--trin-tom);pointer-events:none}
+.port[data-trin="skrevet"]::after{background:#C24B45}
+.port[data-trin="patch"]::after{background:#E8A33D}
+.port[data-trin="tjek"]::after{background:#3FD99C}
+.port[data-art] .pnum{background:var(--art);border-color:var(--art);
+  color:#fff;font-weight:700}
+.port[data-art] .plabel{border-left:3px solid var(--art)}
+/* Tomme linjer er støj, når man leder. De er der, men de skal
+   ikke have samme vægt som dem, der er fyldt ud. */
+.port[data-trin="tom"] .plabel,.port[data-trin="tom"] .pnum{opacity:.42}
+
+/* Forklaringen over planen. Den svarer på «hvor mange kameraer er
+   der egentlig» uden at nogen skal tælle. */
+.planforklar{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;
+  padding:9px 4px 2px;font-size:11.5px;color:var(--dim)}
+.pfbrik{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pfbrik i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.pfbrik b{font-family:var(--fm);font-size:11px;color:var(--text)}
+.pfbrik.trin{color:var(--faint);font-size:10.5px}
+.pfbrik.trin i{width:4px;height:13px;border-radius:2px}
+.pfbrik i.t-skrevet{background:#C24B45}
+.pfbrik i.t-patch{background:#E8A33D}
+.pfbrik i.t-tjek{background:#3FD99C}
+.pfdel{flex:1 1 20px}
 
 
 /* arkivet */
@@ -1898,7 +2045,7 @@ body.mobile .laasknap{min-height:34px}
 .unavn{font:11.5px var(--fb);color:var(--faint);white-space:nowrap;overflow:hidden;
  text-overflow:ellipsis;max-width:100%}
 .uplads.har .unavn{color:var(--text)}
-.uetiket::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#333a45}
+.uetiket::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--etiket)}
 .u-ledig .uetiket::before{background:#3fd99c;box-shadow:0 0 7px rgba(63,217,156,.55)}
 .u-presset .uetiket::before{background:#ffb648;box-shadow:0 0 7px rgba(255,182,72,.5)}
 .u-optaget .uetiket::before{background:#ff6f6f;box-shadow:0 0 7px rgba(255,111,111,.55)}
@@ -1918,7 +2065,7 @@ body.mobile .unavn{max-width:100%}
 /* vælgeren */
 .jobrow{display:flex;align-items:center;gap:12px;margin:-2px 0 12px;padding:9px 12px;
  background:var(--bg);border:1px solid var(--line);border-radius:8px}
-.jobrow.har{border-color:#2f4a3d}
+.jobrow.har{border-color:var(--felt-fyldt-kant)}
 .jobtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .jobtxt b{font:11px var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:600}
 .jobtxt span{font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1926,7 +2073,7 @@ body.mobile .unavn{max-width:100%}
    maser teksten ned til ingenting, så den løber ud under knappen. I de her
    to rækker skal knappen kun fylde sit eget navn. */
 .jobrow .btn,.ujobmangler .btn{width:auto;flex:none;white-space:nowrap;margin:0;padding:7px 14px}
-.ujobmangler{background:rgba(255,182,72,.08);border:1px solid #4a3f2b;border-radius:8px;
+.ujobmangler{background:rgba(255,182,72,.08);border:1px solid var(--spor-kant);border-radius:8px;
  padding:9px 11px;margin-bottom:10px;font-size:12px;color:var(--text);
  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ubredt{padding:7px 10px;font-size:11.5px;color:var(--faint)}
@@ -2127,7 +2274,7 @@ body.mobile .infoboks .rs{display:none}
 .grpfoot{padding-left:14px}
 
 /* fokus-visning */
-.focusbar{background:#eef4ff;border:1px solid #b9d0f5;border-radius:5px;padding:7px 12px;margin-bottom:16px;font-size:12px;color:#24486f;text-align:center}
+.focusbar{background:#eef4ff;border:1px solid #b9d0f5;border-radius:5px;padding:7px 12px;margin-bottom:16px;font-size:12px;color:var(--fokus);text-align:center}
 .focusbar b{font-weight:600}
 
 /* modalvindue */
@@ -2188,7 +2335,7 @@ body.mobile .infoboks .rs{display:none}
 .pmain{flex:1;min-width:0}
 .pname{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pmeta{font-family:var(--fm);font-size:9.5px;color:var(--faint);margin-top:1px}
-.badge{font-family:var(--fm);font-size:8px;background:var(--intercom);color:#0b0e13;border-radius:6px;padding:1px 5px;vertical-align:1px}
+.badge{font-family:var(--fm);font-size:8px;background:var(--intercom);color:var(--laerred);border-radius:6px;padding:1px 5px;vertical-align:1px}
 .pacts{display:flex;gap:3px;opacity:0}
 .prow:hover .pacts,.prow.here .pacts{opacity:1}
 .pacts .mini{opacity:1;font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:2px 6px}
@@ -2209,7 +2356,7 @@ body.mobile .infoboks .rs{display:none}
 .mini:hover{background:#e3e3e3;color:#111}
 .add{font-family:var(--fm);font-size:10.5px;color:#8d8d8d;background:none;border:none;cursor:pointer;padding:2px 5px;border-radius:3px}
 .add:hover{color:#15703f;background:#e8f5ee}
-.drill{font-family:var(--fm);font-size:9.5px;color:#2f7a52;background:none;border:none;cursor:pointer;padding:1px 4px;border-radius:3px}
+.drill{font-family:var(--fm);font-size:9.5px;color:var(--felt-ok-kant);background:none;border:none;cursor:pointer;padding:1px 4px;border-radius:3px}
 .drill:hover{text-decoration:underline}
 .dstbox .drill{color:#e2ecdd}
 .empty{text-align:center;color:#9a9a9a;padding:50px 0;font-size:13px}
@@ -2269,6 +2416,29 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .planprint .ppk{float:right;letter-spacing:.28em;color:#999}
 .planprint .ppn{font-family:var(--fm);font-size:10px;color:#888;min-width:22px}
 .planprint .ppl{color:#111}
+
+/* Farverne på papir. Samme toner som på skærmen — de er valgt, så
+   de kan læses begge steder — men bjælken er tyndere og teksten
+   sort, for på hvidt papir er det stregen, der skal bære farven,
+   ikke fladen. Tomme linjer står svagt, så de ikke stjæler blikket
+   fra dem, der er fyldt ud. */
+.planprint .ppr{position:relative;padding-left:9px}
+.planprint .ppr::after{content:'';position:absolute;left:0;top:2px;bottom:2px;
+  width:3px;border-radius:2px;background:#dcdcdc}
+.planprint .ppr[data-trin="skrevet"]::after{background:#C24B45}
+.planprint .ppr[data-trin="patch"]::after{background:#E8A33D}
+.planprint .ppr[data-trin="tjek"]::after{background:#2E9C6B}
+.planprint .ppr[data-art] .ppn{background:var(--art);color:#fff;font-weight:700;
+  border-radius:4px;padding:1px 5px;text-align:center}
+.planprint .ppr[data-art] .ppl{border-left:3px solid var(--art);padding-left:7px}
+.planprint .ppr[data-trin="tom"] .ppn{opacity:.45}
+/* Forklaringen på papir: samme brikker, men i sort på hvidt. */
+.planprint .planforklar{padding:2px 0 10px;color:#444;font-size:10px;gap:5px 13px}
+.planprint .planforklar b{color:#111}
+.planprint .pfbrik.trin{color:#777}
+.planprint .pfdel{display:none}
+.planprint .ppr.ppspor::after{display:none}
+.planprint .ppr.ppspor{padding-left:9px}
 .pfoot{font-family:var(--fm);font-size:8.5px;color:#999;text-align:center;padding-top:6px;border-top:1px solid #e2e2e2;margin-top:10px}
 
 @media print{
@@ -2305,6 +2475,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
       <button class="vbtn" data-view="oplaeg" title="Hvad går jobbet ud på – udfyldes af produktionslederen">Oplæg</button>
     </div>
     <button class="hbtn modeswitch" id="bMode" title="Skift mellem mobil- og skrivebordsudgave">📱</button>
+    <button class="hbtn" id="bLys" title="Skift til den lyse udgave">◐</button>
     <div id="crumbs"></div>
    </div>
 
@@ -3262,7 +3433,7 @@ function sideAndet(){
       })));
       return {kort:ds.length, linjer, sat, tjek};
     };
-    const raek=Object.keys(PLANDOMS).map(k=>{
+    const raek=planDomOrden().map(k=>{
       const t=tal(k), pct=t.linjer?Math.round(t.tjek/t.linjer*100):0;
       return `<div class="sdrow ${k===planDom?'on':''}" data-sdom="${k}" title="Skift til ${PLANDOMS[k]}">
         <span class="sdnavn">${PLANDOMS[k]}</span>
@@ -3940,6 +4111,152 @@ const CONNECTORS=['XLR han','XLR hun','XLR 3-pol','XLR 5-pol','Jack 6,3 mm','Min
  'BNC','SDI BNC','HDMI','RJ45','etherCON','SMPTE 311M','LC fiber','SC fiber','opticalCON',
  'Speakon','powerCON','Schuko','CEE 16A','CEE 32A','DB25','Dante/RJ45','MADI BNC','AES/EBU XLR'];
 let planDom='lyd';
+
+/* ── Fanernes rækkefølge ──────────────────────────────────────
+   Jeg skrev dem i den rækkefølge, de blev bygget. Men den, der
+   patcher hele dagen, skal ikke forbi fem faner for at nå sin
+   egen — og den, der laver frekvenser, skal ikke forbi patch.
+
+   Rækkefølgen er derfor den ENKELTES vane og ligger i hans egen
+   browser, ikke i projektet: to kolleger må gerne have hver sin,
+   og en delt plan skal ikke slæbe nogens vaner med sig. Samme
+   valg som den lyse udgave.
+
+   Gemte navne, der ikke findes mere, bliver sorteret fra, og
+   planer der er kommet til siden, hænges bagpå. Ellers ville en
+   ny plan være usynlig for den, der gemte en rækkefølge sidste
+   år — og det er en fejl, man ikke opdager, før den gør ondt. */
+var PLANDOM_ORDEN = null;
+
+function planDomOrden(){
+  const alle = Object.keys(PLANDOMS);
+  if(PLANDOM_ORDEN === null){
+    let g = null;
+    try{ g = JSON.parse(localStorage.getItem('signalflow:domorden') || 'null') }catch(e){}
+    PLANDOM_ORDEN = Array.isArray(g) ? g : [];
+  }
+  const ud = PLANDOM_ORDEN.filter(k => alle.indexOf(k) >= 0);
+  alle.forEach(k => { if(ud.indexOf(k) < 0) ud.push(k) });
+  return ud;
+}
+
+function planDomGem(raekke){
+  PLANDOM_ORDEN = raekke.slice();
+  try{ localStorage.setItem('signalflow:domorden', JSON.stringify(PLANDOM_ORDEN)) }catch(e){}
+}
+
+function planDomNulstil(){
+  PLANDOM_ORDEN = [];
+  try{ localStorage.removeItem('signalflow:domorden') }catch(e){}
+  if(typeof drawPlan === 'function') drawPlan();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FARVER PÅ LINJERNE I PLANEN
+
+   En stor plan er 200 linjer, der ligner hinanden. Øjet har intet
+   at holde fast i, og så skal man læse hver eneste linje for at
+   finde, hvor ref-mikrofonerne sidder.
+
+   To ting bærer farven, og de må ikke blandes sammen:
+
+   ① HVAD signalet er — nummerbrikken og en kant på feltet. Den
+     kommer af JERES ordliste i databasen: står der «kam» i
+     teksten, bliver linjen blå. Ordene er ikke mine; de skifter
+     fra produktion til produktion, og du retter dem selv.
+
+   ② HVOR LANGT man er — en smal bjælke yderst til venstre. Grå er
+     tom, rød er skrevet men intet gjort, gul er patchet, grøn er
+     patchet og tjekket. Den er den samme i alle planer, og derfor
+     står den i programmet og ikke i databasen.
+
+   Begge dele regnes ÉT sted — planArt() og planTrin() — og bruges
+   af skærmen, af forklaringen og af printet. Regnede de hver for
+   sig, ville papiret kunne vise noget andet end skærmen, og så er
+   farven værre end ingen farve.
+   ══════════════════════════════════════════════════════════════ */
+
+var PLAN_FARVER = [];            // ordlisten, som den står i databasen
+var planFarverHentet = false;
+
+async function planFarverHent(force){
+  if(planFarverHentet && !force) return PLAN_FARVER;
+  try{
+    PLAN_FARVER = await sbFetch('signalflow_farver?select=*&aktiv=is.true'
+                                + '&order=sort.asc,ord.asc') || [];
+  }catch(e){
+    /* Findes tabellen ikke endnu, er planen bare uden farver.
+       Et manglende svar må ikke koste linjerne. */
+    PLAN_FARVER = [];
+  }
+  planFarverHentet = true;
+  return PLAN_FARVER;
+}
+
+/* Hvilken regel passer på teksten? Første match efter sort vinder,
+   så «kam» kan stå før «kamera» uden at slås om linjen. */
+function planArt(tekst, dom){
+  const t = (tekst || '').toLowerCase();
+  if(!t.trim()) return null;
+  for(let k = 0; k < PLAN_FARVER.length; k++){
+    const r = PLAN_FARVER[k];
+    if(r.dom && r.dom !== dom) continue;
+    const o = (r.ord || '').trim().toLowerCase();
+    if(o && t.indexOf(o) >= 0) return r;
+  }
+  return null;
+}
+
+/* Hvor langt er linjen. Rækkefølgen betyder noget: tjekket slår
+   patchet, ellers ville en færdig linje stå gul. */
+function planTrin(p, tekst){
+  if(!(tekst || '').trim()) return 'tom';
+  if(p.patched && p.checked) return 'tjek';
+  if(p.patched) return 'patch';
+  return 'skrevet';
+}
+
+/* Det, en linje skal have med sig ud i html'en. Én funktion, så
+   skærm og print ikke kan komme til at sige forskelligt. */
+function planLinjeStil(dom, dv, p, side){
+  const tx = (typeof portTekst === 'function') ? portTekst(dom, dv, p, side) : (p.label || '');
+  const art = planArt(tx, dom);
+  return {tekst:tx, art:art, trin:planTrin(p, tx),
+          attr:`data-trin="${planTrin(p, tx)}"${art ? ' data-art="1"' : ''}`,
+          stil: art ? '--art:' + art.farve + ';' : ''};
+}
+
+/* Forklaringen over planen: hvilke farver er i brug her, og hvor
+   mange linjer af hver. Det er også svaret på «hvor mange kameraer
+   er der egentlig på den her plan» — uden at tælle. */
+function planForklaringAf(liste, dom){
+  const tael = {}, navne = {};
+  (liste || []).forEach(dv => {
+    ['ins', 'outs'].forEach(side => {
+      (ports(dv, side) || []).forEach(p => {
+        const s = planLinjeStil(dom, dv, p, side);
+        if(!s.art) return;
+        const n = s.art.navn || s.art.ord;
+        tael[n] = (tael[n] || 0) + 1;
+        navne[n] = s.art.farve;
+      });
+    });
+  });
+  const noegler = Object.keys(tael);
+  if(!noegler.length) return '';
+  return `<div class="planforklar">
+    ${noegler.map(n => `<span class="pfbrik"><i style="background:${esc(navne[n])}"></i>
+       ${esc(n)} <b>${tael[n]}</b></span>`).join('')}
+    <span class="pfdel"></span>
+    <span class="pfbrik trin"><i class="t-skrevet"></i> skrevet</span>
+    <span class="pfbrik trin"><i class="t-patch"></i> patchet</span>
+    <span class="pfbrik trin"><i class="t-tjek"></i> tjekket</span>
+  </div>`;
+}
+
+/* Forklaringen for den plan, man står på. */
+function planForklaring(){ return planForklaringAf(devs(), planDom); }
+
 let plan=null;          // {lyd:{devices:[]},video:{...},net:{...}}
 
 const DEVICES={
@@ -5310,6 +5627,70 @@ function printBlocks(){
    forskelligt på det samme spørgsmål. */
 const lagerBillede = r0 => (r0 && (r0.image_url || r0.img)) || '';
 
+/* Træk i en fane for at flytte den. Pointer-hændelser, ikke
+   HTML5-træk: så virker det med mus, med en finger og med en
+   pen, og vi kan selv bestemme, hvornår et træk er et træk.
+
+   Under 6 px er det et klik — ellers ville man flytte fanerne
+   hver gang man skiftede plan med en lidt urolig hånd. */
+function planDomTraek(el){
+  const baand = el.querySelector('#domtabs');
+  if(!baand) return;
+  baand.querySelectorAll('[data-dom]').forEach(b => {
+    b.addEventListener('pointerdown', e => {
+      if(e.button) return;
+      const x0 = e.clientX;
+      let traekker = false;
+      const flyt = ev => {
+        if(!traekker){
+          if(Math.abs(ev.clientX - x0) < 6) return;
+          traekker = true;
+          b.classList.add('traekkes');
+          try{ b.setPointerCapture(e.pointerId) }catch(err){}
+          document.body.style.userSelect = 'none';
+        }
+        /* Hvilken fane står markøren over? Den, vi trækker,
+           lægger sig før eller efter den, alt efter hvilken
+           halvdel man er på. */
+        const over = [...baand.querySelectorAll('[data-dom]')].find(a => {
+          if(a === b) return false;
+          const r = a.getBoundingClientRect();
+          return ev.clientX >= r.left && ev.clientX <= r.right;
+        });
+        if(!over) return;
+        const r = over.getBoundingClientRect();
+        const efter = ev.clientX > r.left + r.width / 2;
+        baand.insertBefore(b, efter ? over.nextSibling : over);
+      };
+      const slip = () => {
+        document.removeEventListener('pointermove', flyt);
+        document.removeEventListener('pointerup', slip);
+        document.removeEventListener('pointercancel', slip);
+        document.body.style.userSelect = '';
+        if(!traekker) return;
+        b.classList.remove('traekkes');
+        /* Et træk ender også med et klik — og tit på en ANDEN fane
+           end den, man greb fat i, fordi den har flyttet sig under
+           fingeren undervejs. Et mærke på knappen virker derfor
+           ikke: det ville blive siddende og æde det næste rigtige
+           klik, så fanen så ud til at være død.
+
+           I stedet spærres ét klik på hele båndet, og spærren
+           fjernes med det samme efter. Kommer klikket ikke, er
+           der heller ikke noget tilbage, der kan gøre skade. */
+        const spaer = ev => { ev.stopPropagation(); ev.preventDefault(); };
+        baand.addEventListener('click', spaer, true);
+        setTimeout(() => baand.removeEventListener('click', spaer, true), 0);
+        planDomGem([...baand.querySelectorAll('[data-dom]')].map(a => a.dataset.dom));
+        setSync('rækkefølgen er gemt på denne enhed');
+      };
+      document.addEventListener('pointermove', flyt);
+      document.addEventListener('pointerup', slip);
+      document.addEventListener('pointercancel', slip);
+    });
+  });
+}
+
 /* ---- tegn planen ---- */
 const CARDW=760;
 /* Ret op: gitter og hjælpelinjer, så kortene kan stilles lige op. */
@@ -5350,6 +5731,9 @@ function patchGoerAlmindelig(){
 }
 
 function drawPlan(){
+ /* Ordlisten hentes én gang pr. besøg. Flaget sættes af hentningen
+    selv, så planen ikke kan komme til at tegne sig om i ring. */
+ if(!planFarverHentet){ planFarverHent().then(()=>{ if(view==='plan') drawPlan() }); }
  forslagNulstil(); forslagLuk();
  if(plan&&plan.patch)patchGoerAlmindelig();
  if(!lastSeen())store(seenKey(),String(Date.now()));
@@ -5363,8 +5747,14 @@ function drawPlan(){
  grpNulstil(); indNulstil(); srcNulstil();   // opslagene hentes forfra ved hver optegning
 
  let h=`<div class="planbar">
-   <div class="domtabs">${Object.keys(PLANDOMS).map(k=>
-     `<button class="domtab ${k===planDom?'on':''}" data-dom="${k}" title="${PLANDOMS[k]}-planen – hvert område har sit eget udstyr">${PLANDOMS[k]}</button>`).join('')}</div>
+   <div class="domtabs" id="domtabs">${planDomOrden().map(k=>
+     `<button class="domtab ${k===planDom?'on':''}" data-dom="${k}" draggable="false"
+        title="${PLANDOMS[k]}-planen – hvert område har sit eget udstyr. Træk i fanen for at flytte den">${PLANDOMS[k]}</button>`).join('')}
+     ${planDomOrden().join()===Object.keys(PLANDOMS).join() ? ''
+       /* Knappen står der KUN, når der er noget at fortryde. Ellers
+          ville den sidde og spørge om noget, ingen har gjort. */
+       : `<button class="domtab domnul" data-domnul="1"
+            title="Sæt fanerne tilbage i den oprindelige rækkefølge">⟲</button>`}</div>
    ${(guestToken||planDom==='vc')?''
      /* Containerne hentes ikke fra blokdiagrammet eller lageret – de bor i
         routeren. De har deres egne knapper nede i listen. */
@@ -5388,11 +5778,15 @@ function drawPlan(){
      :`<button class="sharebtn" data-foldall="1" title="Fold alle kort sammen, så kun linjer med signal vises – tryk igen for at folde ud">⊟ Fold tomme</button>`}
    ${(mobil||planDom==='vc')?''/* På telefonen står kortene i én kolonne i forvejen – der er intet at rette op */
      :`<button class="sharebtn ${planSnap?'on':''}" data-psnap="1" title="Lås til gitter: kortene falder på plads i lige rækker, og der vises hjælpelinjer når de flugter">⊞ Ret op</button>`}
+   ${planDom==='vc'?'':`
+   <button class="sharebtn skjul" id="planFarveKnap" data-pfarver="1"
+     title="Ret ordlisten: hvilke ord i signalteksten giver hvilken farve">◧ Farver</button>`}
    ${(guestToken||planDom==='vc')?'':`
      <div class="planadd">
        <button class="sharebtn save" data-arch="1" title="Hent udstyr fra lageret">+ Udstyr</button>
      </div>`}
- </div>`;
+ </div>
+ ${planDom==='vc'?'':planForklaring()}`;
 
  /* Video containerne står i én liste med søgning og filtre – ikke som kort
     på et lærred. Der er flere hundrede af dem, og de skal findes, ikke
@@ -7621,7 +8015,9 @@ async function vcbSkriv(bibId, liste){
 const FREQTYPER=['Håndholdt','Bodypack','IEM','Reserve','Talkback','Kamera'];
 function freqRad(dv,p,i){
   const kl=[p.label?'set':'', fresh(p)?'fresh':'', (p.label&&p.patched&&p.checked)?'ok':''].join(' ');
-  return `<div class="port freq ${kl}" data-port="${dv.id}|ins|${p.id}">
+  const fs=planLinjeStil('freq',dv,p,'ins');
+  return `<div class="port freq ${kl}" data-port="${dv.id}|ins|${p.id}"
+      ${fs.attr} style="${fs.stil}">
     <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|ins|${p.id}" title="Kanal eller nummer på senderen">
     <input class="pfreq" value="${esc(p.freq||'')}" placeholder="MHz" inputmode="decimal"
            data-pfreq="${dv.id}|ins|${p.id}" title="Frekvens i MHz">
@@ -7679,7 +8075,12 @@ function kamRad(dv,p,udgaaet){
   const aes=kamType(p)==='aes';
   const kl=[p.label?'set':'', fresh(p)?'fresh':'', (p.label&&p.patched&&p.checked)?'ok':'',
             udgaaet?'udgaaet':''].join(' ');
+  /* Samme farveregel som resten af planen. Kameraplanen tegner
+     sine linjer for sig, og uden det her ville den være den ene
+     plan uden farver — og så tror man, de ikke virker. */
+  const fs=planLinjeStil('kam',dv,p,'ins');
   return `<div class="port kam ${kl}" data-port="${dv.id}|ins|${p.id}"
+      ${fs.attr} style="${fs.stil}"
       ${udgaaet?'title="Udgår, fordi AES-parret er i brug på kanal 3 og 4"':''}>
     <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|ins|${p.id}" title="Kanalnummer">
     <button class="kamtype ${aes?'aes':''}" data-kamtype="${dv.id}|ins|${p.id}"
@@ -7737,6 +8138,124 @@ function planStilOp(kolonner){
   });
   markDirty(); drawPlan();
   setSync(kolonner===1?'kortene står i én kolonne':'kortene står i '+kolonner+' kolonner');
+}
+
+/* ── Ordlisten ───────────────────────────────────────────────
+   Her retter man, hvilke ord der giver hvilken farve. Det er
+   teknikkens bord — reglerne i databasen siger det samme — men
+   det er en liste, ikke et program: et ord, en farve, et navn.
+
+   Rækkefølgen betyder noget. Står «kam» øverst og «kamera»
+   under, vinder «kam», og det er med vilje: man skriver «Kam 3»,
+   ikke «Kamera 3». Derfor er sorteringen et felt og ikke noget,
+   programmet finder på. */
+function planFarveRaekke(r, k){
+  r = r || {ord:'', navn:'', farve:'#2D6CA8', dom:'', sort:100};
+  return `<tr data-fr="${k}" data-fid="${esc(r.id || '')}">
+    <td style="width:62px"><input class="oplfelt" data-ff="sort" type="number"
+         value="${+r.sort || 100}" title="Lavest tal prøves først"></td>
+    <td><input class="oplfelt" data-ff="ord" value="${esc(r.ord || '')}"
+         placeholder="fx kam" title="Står dette i signalteksten, får linjen farven"></td>
+    <td><input class="oplfelt" data-ff="navn" value="${esc(r.navn || '')}"
+         placeholder="fx Kameraer" title="Det, blokken hedder i forklaringen"></td>
+    <td style="width:54px"><input data-ff="farve" type="color"
+         value="${esc(r.farve || '#2D6CA8')}"
+         style="width:46px;height:30px;padding:0;border:1px solid var(--line);
+                border-radius:5px;background:var(--bg);cursor:pointer"></td>
+    <td style="width:120px"><select class="oplfelt" data-ff="dom">
+      <option value=""${!r.dom ? ' selected' : ''}>alle planer</option>
+      ${Object.keys(PLANDOMS).map(d => `<option value="${d}"${r.dom === d
+        ? ' selected' : ''}>kun ${esc(PLANDOMS[d].toLowerCase())}</option>`).join('')}
+    </select></td>
+    <td style="width:30px"><button class="mini oplfjern" data-fdel="${k}"
+         title="Fjern reglen">✕</button></td></tr>`;
+}
+
+function planFarveRet(){
+  openModal('Farver i planen',
+    'Hvilke ord i signalteksten giver hvilken farve', `
+    <p class="hj" style="margin:0 0 12px">Teksten læses uden hensyn til store
+       bogstaver, og den første regel, der passer, vinder — derfor tallet
+       yderst til venstre. Farven lægger sig på nummerbrikken og som en kant
+       på feltet, både på skærmen og på print.</p>
+    <table class="oplliste" id="fvTabel"><thead><tr>
+      <th style="text-align:left;font-size:10.5px;color:var(--dim)">Nr</th>
+      <th style="text-align:left;font-size:10.5px;color:var(--dim)">Står der …</th>
+      <th style="text-align:left;font-size:10.5px;color:var(--dim)">… så hedder blokken</th>
+      <th style="text-align:left;font-size:10.5px;color:var(--dim)">Farve</th>
+      <th style="text-align:left;font-size:10.5px;color:var(--dim)">Gælder</th>
+      <th></th></tr></thead><tbody id="fvKrop"></tbody></table>
+    <button class="btn" id="fvNy" style="margin-top:9px">+ Tilføj regel</button>
+    <div class="mrow" style="margin-top:18px">
+      <button class="btn go" id="fvGem">Gem</button>
+      <button class="btn" data-cancel="1">Annullér</button>
+    </div>`, root => {
+    root.dataset.locked = '1';
+    const krop = root.querySelector('#fvKrop');
+    let n = 0;
+    const bindDel = () => root.querySelectorAll('[data-fdel]').forEach(b =>
+      b.onclick = () => { b.closest('tr').remove(); });
+    const tegn = () => {
+      krop.innerHTML = PLAN_FARVER.map((r, k) => planFarveRaekke(r, k)).join('');
+      n = PLAN_FARVER.length;
+      bindDel();
+    };
+    planFarverHent(true).then(tegn);
+
+    root.querySelector('#fvNy').onclick = () => {
+      krop.insertAdjacentHTML('beforeend', planFarveRaekke(null, n++));
+      bindDel();
+      const sidste = krop.lastElementChild.querySelector('[data-ff="ord"]');
+      if(sidste) sidste.focus();
+    };
+    root.querySelector('[data-cancel]').onclick = () => {
+      root.dataset.locked = ''; closeModal();
+    };
+
+    root.querySelector('#fvGem').onclick = async function(){
+      const raekker = Array.from(krop.querySelectorAll('tr')).map(tr => {
+        const g = navn => { const e = tr.querySelector(`[data-ff="${navn}"]`);
+                            return e ? e.value : ''; };
+        return {id:tr.dataset.fid || null, ord:g('ord').trim(), navn:g('navn').trim() || null,
+                farve:g('farve'), dom:g('dom') || null, sort:+g('sort') || 100};
+      }).filter(r => r.ord.length >= 2);
+
+      const blev = raekker.map(r => r.id).filter(Boolean);
+      const vaek = PLAN_FARVER.filter(r => blev.indexOf(r.id) < 0).map(r => r.id);
+      const hvem = (typeof meName === 'function' && meName() !== '?') ? meName() : null;
+      this.textContent = 'Gemmer …';
+      try{
+        for(let k = 0; k < vaek.length; k++)
+          await sbFetch('signalflow_farver?id=eq.' + vaek[k], {method:'DELETE'});
+        for(let k = 0; k < raekker.length; k++){
+          const r = raekker[k];
+          const krop2 = {ord:r.ord, navn:r.navn, farve:r.farve, dom:r.dom,
+                         sort:r.sort, aktiv:true, rettet_af:hvem,
+                         rettet_at:new Date().toISOString()};
+          if(r.id) await sbFetch('signalflow_farver?id=eq.' + r.id,
+                                 {method:'PATCH', body:JSON.stringify(krop2)});
+          else     await sbFetch('signalflow_farver',
+                                 {method:'POST', body:JSON.stringify(krop2)});
+        }
+        /* Hent listen forfra og TÆL. Siger adgangsreglerne nej til en
+           skrivning, kommer der ingen fejl — rækken bliver bare ikke
+           rørt. Så ville programmet melde «gemt», mens listen stod
+           uændret. Derfor spørges databasen, hvad der faktisk står. */
+        await planFarverHent(true);
+        if(PLAN_FARVER.length !== raekker.length)
+          throw new Error('Der står ' + PLAN_FARVER.length + ' regler i databasen, '
+            + 'men du gemte ' + raekker.length + '.\n\nHar du rettighed til at '
+            + 'rette fagligt? Uden den bliver skrivningen stille afvist.');
+        root.dataset.locked = ''; closeModal();
+        setSync('farverne er gemt');
+        drawPlan();
+      }catch(e){
+        this.textContent = 'Gem';
+        alert('Farverne blev ikke gemt.\n\n' + e.message);
+        await planFarverHent(true);
+      }
+    };
+  });
 }
 
 /* ── Fold tomme linjer væk ─────────────────────────────────────
@@ -8112,9 +8631,10 @@ function portList(dv,side,title){
      <span class="ph-c" title="Patchet">P</span><span class="ph-c" title="Tjekket">T</span>
      ${planDom==='video'?'<span class="ph-a"></span>':''}
      <span class="ph-by"></span><span class="ph-x"></span></div>
-   ${arr.map(p=>`
+   ${arr.map(p=>{ const fs=planLinjeStil(planDom,dv,p,side); return `
      <div class="port ${p.label?'set':''} ${fresh(p)?'fresh':''} ${p.label&&p.patched&&p.checked?'ok':''}"
-          ${fresh(p)?`style="--ret:${retFarveNu[p.by||'?']||RET_FARVER[0]}"`:''}
+          ${fs.attr}
+          style="${fs.stil}${fresh(p)?`--ret:${retFarveNu[p.by||'?']||RET_FARVER[0]}`:''}"
           data-port="${dv.id}|${side}|${p.id}">
        <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|${side}|${p.id}">
        ${planLabelFelt(planDom,dv,p,side)}
@@ -8131,7 +8651,7 @@ function portList(dv,side,title){
        <button class="mini" data-pins="${dv.id}|${side}|${p.id}" title="Indsæt en ny linje lige over denne – numrene rykker automatisk">⤒</button>
        <button class="mini" data-pdel="${dv.id}|${side}|${p.id}" title="Fjern denne linje fra kortet">✕</button>
      </div>
-     ${audListeBlok(dv,side,p)}`).join('')}
+     ${audListeBlok(dv,side,p)}`}).join('')}
    ${foldRest(dv,skjult)}
    <button class="add" data-padd="${dv.id}|${side}" title="Tilføj endnu en ${title.toLowerCase()}-linje">+ ${title.toLowerCase()}</button>
  </div>`;
@@ -8160,7 +8680,12 @@ function bindPlan(){
   return [dv, dv[side].find(p=>p.id===pid), side];
  };
 
- el2.querySelectorAll('[data-dom]').forEach(b=>b.onclick=()=>{planDom=b.dataset.dom;gemView();drawPlan()});
+ el2.querySelectorAll('[data-dom]').forEach(b=>b.onclick=()=>{
+   planDom=b.dataset.dom; gemView(); drawPlan();
+ });
+ planDomTraek(el2);
+ const dn=el2.querySelector('[data-domnul]');
+ if(dn)dn.onclick=()=>planDomNulstil();
  const seen=el2.querySelector('[data-seen]'); if(seen)seen.onclick=markSeen;
  const wb=el2.querySelector('#whoBox');
  if(wb)wb.onchange=()=>{const c=cfg();setCfg({url:c.url,key:c.key,who:wb.value.trim()});drawPlan()};
@@ -8184,6 +8709,14 @@ function bindPlan(){
  if(ps)ps.onclick=()=>{planSnap=!planSnap;drawPlan()};
  const pp=el2.querySelector('[data-ppdf]');
  if(pp)pp.onclick=printPlan;
+ /* Ordlisten er teknikkens. Knappen vises kun for dem, reglerne
+    alligevel ville sige ja til — databasen har det sidste ord. */
+ const pf=el2.querySelector('#planFarveKnap');
+ if(pf) oplaegMaaRette().then(maa=>{
+   if(!maa) return;
+   pf.classList.remove('skjul');
+   pf.onclick=()=>planFarveRet();
+ });
  const pc=el2.querySelector('[data-pcsv]');
  /* Containerne har deres egen form: én linje pr. lydspor, og kun det, der
     står i listen lige nu – filtrene gælder også for regnearket. */
@@ -9159,7 +9692,7 @@ function gemtValg(){
   return o&&o.aftryk===skaermAftryk() ? o.valg : null;
  }catch(e){return null}
 }
-const SF_VERSION='2026.11.06-a';
+const SF_VERSION='2026.11.26-d';
 /* Versionen skal kunne ses uden at åbne konsollen. Den er blevet gættet
    forkert fire gange på en uge, fordi en gammel fil lå på serveren og
    lignede den nye til forveksling. Nu står den ved logoet. */
@@ -9261,7 +9794,12 @@ function sheetApp(){
     under:'vises ud for de linjer du retter',
     gør:()=>askGuestName().then(()=>drawPlan())},
    {ikon:'↧',tekst:'Print planen',under:PLANDOMS[planDom],
-    gør:()=>printPlan()}
+    gør:()=>printPlan()},
+   {ikon:document.body.classList.contains('lys')?'◐':'☀',
+    tekst:document.body.classList.contains('lys')
+      ? 'Skift til den mørke udgave' : 'Skift til den lyse udgave',
+    under:'gælder kun på denne enhed',
+    gør:()=>lysSaet(!document.body.classList.contains('lys'))}
   ]);
   return;
  }
@@ -9312,6 +9850,15 @@ function sheetApp(){
   {ikon:'↩',tekst:'Fortryd',gør:()=>undo()},
   {ikon:'⊞',tekst:'Nyt projekt',gør:()=>document.getElementById('bNew').click()},
   {skil:1},
+  /* Omskifteren står i hovedet på skrivebordet, og hovedet er
+     skjult på telefonen. Uden det her punkt kunne man se den lyse
+     udgave, hvis man havde valgt den ved computeren, men ikke
+     skifte til den med telefonen i hånden. */
+  {ikon:document.body.classList.contains('lys')?'◐':'☀',
+   tekst:document.body.classList.contains('lys')
+     ? 'Skift til den mørke udgave' : 'Skift til den lyse udgave',
+   under:'gælder kun på denne enhed',
+   gør:()=>lysSaet(!document.body.classList.contains('lys'))},
   {ikon:'🖥',tekst:'Skift til skrivebordsudgave',gør:()=>setMode(false,true)},
   {ikon:'⎋',tekst:'Log ud',fare:1,gør:()=>signOut()},
   {skil:1},
@@ -9329,9 +9876,17 @@ function sheetApp(){
 }
 function sheetSider(){
  if(view==='plan'){
-  return openSheet('Vælg område',Object.keys(PLANDOMS).map(k=>({
+  return openSheet('Vælg område',planDomOrden().map(k=>({
     ikon:k===planDom?'●':'○',tekst:PLANDOMS[k],aktiv:k===planDom,
-    gør:()=>{planDom=k;drawPlan();mobilTitel()}})));
+    gør:()=>{planDom=k;drawPlan();mobilTitel()}}))
+    /* På telefonen er der ikke noget bånd at trække i. Her flyttes
+       den fane, man står på, i stedet — ét punkt, og den gør det
+       hyppigste: at få sin egen plan op i toppen. */
+    .concat(planDomOrden()[0] === planDom ? [] : [{skil:1},
+      {ikon:'⇡', tekst:'Sæt ' + PLANDOMS[planDom] + ' forrest',
+       under:'gælder kun på denne enhed',
+       gør:()=>{ const r = planDomOrden().filter(k=>k!==planDom);
+                 r.unshift(planDom); planDomGem(r); drawPlan(); }}]));
  }
  if(view==='blocks'){
   const p=[...ensureBlocks().pages.map((pg,i)=>({ikon:i===blockPage?'●':'○',tekst:pg.title,
@@ -16639,7 +17194,7 @@ function planPrintHTML(kun,o){
      gæstelinket virker uændret. */
   if(o && o.kort && o.kort.length) ds=ds.filter(d=>o.kort.indexOf(d.id)>=0);
   if(!ds.length)return;
-  h+=`<h2 class="pph">${PLANDOMS[k]}</h2>`;
+  h+=`<h2 class="pph">${PLANDOMS[k]}</h2>${planForklaringAf(ds,k)}`;
   ds.forEach(d=>{
    /* Lydsporene pakket ud under linjen. Det er dem, kollegaen skal
       patche — linjens navn alene er ikke nok til at sætte en mikrofon
@@ -16655,9 +17210,14 @@ function planPrintHTML(kun,o){
         <span class="ppb">${a.tekst?(a.p?'✓':'☐'):'☐'}</span>
         <span class="ppb">${a.tekst?(a.c?'✓':'☐'):'☐'}</span></div>`).join('');
    };
+   /* Papiret skal vise det samme som skærmen. Derfor den SAMME
+      regel — planLinjeStil — og ikke en ny her. Regnede de to hver
+      for sig, kunne en linje være blå i vinduet og grå i hånden,
+      og så er farven værre end ingen farve. */
    const col=(arr,t,side)=>`<div class="ppcol"><div class="ppt">${t}<span class="ppk">P T</span></div>`
-     +alive(arr).map(p=>{const tx=portTekst(k,d,p,side);
-       return `<div class="ppr"><span class="ppn">${esc(p.n)}</span>
+     +alive(arr).map(p=>{const fs=planLinjeStil(k,d,p,side); const tx=fs.tekst;
+       return `<div class="ppr" ${fs.attr} style="${fs.stil}">
+        <span class="ppn">${esc(p.n)}</span>
         <span class="ppl">${esc(tx)}</span>
         <span class="ppb">${tx?(p.patched?'✓':'☐'):''}</span>
         <span class="ppb">${tx?(p.checked?'✓':'☐'):''}</span></div>`
@@ -17911,6 +18471,42 @@ document.getElementById('sideknap').onclick=()=>
 })();
 
 document.getElementById('bMode').onclick=()=>setMode(!mobil,true);
+
+/* ── Mørk eller lys ───────────────────────────────────────────
+   Programmet er mørkt, fordi det bruges i en vogn med skærme hele
+   vejen rundt. Men planen printes på hvidt papir, og nogen sidder
+   i et oplyst kontor. Derfor en omskifter.
+
+   Valget er den ENKELTES og bliver i hans egen browser. Det hører
+   ikke til i projektet: to kolleger må gerne sidde i det samme
+   projekt med hver sin udgave, og en delt plan skal ikke slæbe
+   nogens øjenvaner med sig.
+
+   Derfor localStorage — og derfor try/catch om hver eneste
+   berøring: i et privat vindue, med blokeret lagring eller i en
+   forhåndsvisning kaster den, og så må programmet ikke gå i stå
+   over noget så lille som en farve. */
+function lysSaet(paa, husk){
+  document.body.classList.toggle('lys', !!paa);
+  const b = document.getElementById('bLys');
+  if(b){
+    b.textContent = paa ? '☀' : '◐';
+    b.title = paa ? 'Skift til den mørke udgave' : 'Skift til den lyse udgave';
+  }
+  if(husk !== false){ try{ localStorage.setItem('signalflow:lys', paa ? '1' : '0') }catch(e){} }
+  /* Tegningen regner på tekstbredder og tegner sine streger selv.
+     Den skal se farverne, som de er NU, ikke som de var. */
+  if(typeof draw === 'function' && view === 'flow') draw();
+  else if(typeof drawPlan === 'function' && view === 'plan') drawPlan();
+}
+function lysStart(){
+  let v = null;
+  try{ v = localStorage.getItem('signalflow:lys') }catch(e){}
+  lysSaet(v === '1', false);
+}
+document.getElementById('bLys').onclick =
+  () => lysSaet(!document.body.classList.contains('lys'));
+lysStart();
 document.getElementById('mMenu').onclick=sheetApp;
 /* skrivebordsudgaven ligger nu i ☰-menuen – topbjælken skal bruges til
    det man gør hele tiden: skifte side, skifte projekt og gemme */
