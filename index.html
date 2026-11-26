@@ -1942,12 +1942,43 @@ body.mobile .laasknap{min-height:34px}
 
    Nummerbrikken siger, hvad signalet ER. Farven kommer fra
    ordlisten og lægges på som --art af den, der tegner linjen. */
-.port{padding-left:12px}
-.port::after{content:'';position:absolute;left:0;top:2px;bottom:2px;width:4px;
-  border-radius:2px;background:var(--trin-tom);pointer-events:none}
-.port[data-trin="skrevet"]::after{background:#C24B45}
-.port[data-trin="patch"]::after{background:#E8A33D}
-.port[data-trin="tjek"]::after{background:#3FD99C}
+/* Bjælken er ikke bare en streg — den er også grebet. Klik på den
+   vælger linjen, og så kan man give flere linjer en farve på én
+   gang. Den havde pladsen i forvejen, så den har fået et job mere
+   i stedet for at der skulle en knap til ude i siden. */
+.port{padding-left:14px}
+.ptag{position:absolute;left:0;top:2px;bottom:2px;width:6px;border-radius:3px;
+  background:var(--trin-tom);border:none;padding:0;cursor:pointer;z-index:2}
+.ptag:hover{box-shadow:0 0 0 2px var(--net)}
+.port[data-trin="skrevet"] .ptag{background:#C24B45}
+.port[data-trin="patch"] .ptag{background:#E8A33D}
+.port[data-trin="tjek"] .ptag{background:#3FD99C}
+.port.valgt{background:rgba(94,163,255,.12);border-radius:5px}
+.port.valgt .ptag{box-shadow:0 0 0 2px var(--net)}
+
+/* Bjælken med de valgte. Den står fast nederst, så man kan rulle
+   op og ned og samle linjer fra flere kort uden at miste den. */
+.valgbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--net);border-radius:11px;
+  padding:9px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.valgbar .vbtal{font-family:var(--fm);font-size:11.5px;color:var(--net);white-space:nowrap}
+.vbfarver{display:flex;gap:5px}
+.vbsw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);
+  cursor:pointer;padding:0}
+.vbsw:hover{transform:scale(1.12)}
+.vbegen{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dim);cursor:pointer}
+.vbegen input{width:24px;height:24px;padding:0;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);cursor:pointer}
+@media print{.valgbar{display:none!important}}
+/* Bjælken står fast nederst. Uden plads under kortene ville den
+   lægge sig hen over de sidste linjer — og det er tit dem, man
+   er i gang med. */
+body.harvalg.planview #stage{padding-bottom:92px}
+.vbnavn{background:var(--bg);border:1px solid var(--line);color:var(--text);
+  border-radius:7px;padding:6px 9px;font-size:12px;width:140px}
+.vbnavn:focus{outline:none;border-color:var(--net)}
+body.mobile .valgbar{left:8px;right:8px;transform:none;bottom:62px;justify-content:center}
 .port[data-art] .pnum{background:var(--art);border-color:var(--art);
   color:#fff;font-weight:700}
 .port[data-art] .plabel{border-left:3px solid var(--art)}
@@ -4220,7 +4251,12 @@ function planTrin(p, tekst){
    skærm og print ikke kan komme til at sige forskelligt. */
 function planLinjeStil(dom, dv, p, side){
   const tx = (typeof portTekst === 'function') ? portTekst(dom, dv, p, side) : (p.label || '');
-  const art = planArt(tx, dom);
+  /* En farve sat i hånden slår ordlisten. Ordlisten er reglen,
+     hånden er undtagelsen — og undtagelsen skal vinde, ellers kan
+     man ikke rette den ene linje, der falder uden for. */
+  const art = p.farve
+    ? {ord:'', navn:p.farvenavn || '', farve:p.farve, egen:true}
+    : planArt(tx, dom);
   return {tekst:tx, art:art, trin:planTrin(p, tx),
           attr:`data-trin="${planTrin(p, tx)}"${art ? ' data-art="1"' : ''}`,
           stil: art ? '--art:' + art.farve + ';' : ''};
@@ -4236,7 +4272,11 @@ function planForklaringAf(liste, dom){
       (ports(dv, side) || []).forEach(p => {
         const s = planLinjeStil(dom, dv, p, side);
         if(!s.art) return;
-        const n = s.art.navn || s.art.ord;
+        /* En farve sat i hånden har ikke noget navn fra ordlisten.
+           Har man givet den et, bruges det; ellers står den som
+           «egen farve», så den ikke sidder navnløs i forklaringen
+           og ser ud som en fejl. */
+        const n = s.art.navn || s.art.ord || 'Egen farve';
         tael[n] = (tael[n] || 0) + 1;
         navne[n] = s.art.farve;
       });
@@ -5627,6 +5667,120 @@ function printBlocks(){
    forskelligt på det samme spørgsmål. */
 const lagerBillede = r0 => (r0 && (r0.image_url || r0.img)) || '';
 
+/* ── At vælge linjer og give dem en farve ─────────────────────
+   Ordlisten klarer de mange: står der «kam», bliver linjen blå.
+   Men der er altid undtagelser — den ene retur, der skal skille
+   sig ud, de fire linjer der hører til samme kamera. Dem sætter
+   man i hånden.
+
+   Valget er IKKE gemt. Det er noget, man gør og er færdig med;
+   ligger det i planen, skal nogen rydde op i det bagefter, og så
+   står der et valg fra i går og roder, næste gang man åbner. */
+var planValgt = new Set();
+var planValgAnker = null;
+
+function planValgRyd(){
+  planValgt.clear(); planValgAnker = null;
+}
+
+/* Alle synlige linjer i den rækkefølge, de står på skærmen. Det
+   er dén rækkefølge, shift skal følge — ikke rækkefølgen i data,
+   som kan være en anden, når noget er foldet væk. */
+function planValgAlle(){
+  return [...document.querySelectorAll('#plan .port[data-port]')]
+    .map(e => e.dataset.port);
+}
+
+function planValgKlik(ref, shift){
+  const alle = planValgAlle();
+  if(shift && planValgAnker && alle.indexOf(planValgAnker) >= 0){
+    const a = alle.indexOf(planValgAnker), b = alle.indexOf(ref);
+    if(b >= 0){
+      const [fra, til] = a < b ? [a, b] : [b, a];
+      for(let k = fra; k <= til; k++) planValgt.add(alle[k]);
+      drawPlan(); return;
+    }
+  }
+  if(planValgt.has(ref)) planValgt.delete(ref); else planValgt.add(ref);
+  planValgAnker = ref;
+  drawPlan();
+}
+
+/* Find linjen bag en henvisning. Den bruges tre steder, så den
+   står ét sted. */
+function planLinje(ref){
+  const [did, side, pid] = String(ref).split('|');
+  const dv = (dom().devices || []).find(x => x.id === did);
+  const p = dv && (dv[side] || []).find(x => x.id === pid);
+  return p ? {dv:dv, side:side, p:p} : null;
+}
+
+function planValgFarve(farve, navn){
+  if(!planValgt.size) return;
+  snap();
+  if(navn === undefined){
+    const f = document.querySelector('[data-vbnavn]');
+    navn = f ? f.value.trim() : '';
+  }
+  planValgt.forEach(ref => {
+    const l = planLinje(ref);
+    if(!l) return;
+    if(farve){
+      l.p.farve = farve;
+      if(navn) l.p.farvenavn = navn; else delete l.p.farvenavn;
+    } else { delete l.p.farve; delete l.p.farvenavn; }
+    touch(l.p);
+  });
+  drawPlan();
+}
+
+/* Farverne at vælge imellem: dem fra ordlisten først, så de to
+   slags taler samme sprog, og derefter et par almindelige. */
+function planValgPalet(){
+  const ud = [];
+  PLAN_FARVER.forEach(r => {
+    if(r.farve && ud.indexOf(r.farve) < 0) ud.push(r.farve);
+  });
+  ['#2D6CA8','#1E7A55','#6B4A9E','#C0652A','#B5761A','#C24B45','#2F9E79','#5A6672']
+    .forEach(c => { if(ud.indexOf(c) < 0) ud.push(c) });
+  return ud.slice(0, 12);
+}
+
+/* Har de valgte linjer allerede et fælles navn, skal feltet vise
+   det — ellers ville man skrive det samme igen hver gang. */
+function planValgNavn(){
+  let navn = null;
+  for(const ref of planValgt){
+    const l = planLinje(ref);
+    const v = (l && l.p.farvenavn) || '';
+    if(navn === null) navn = v; else if(navn !== v) return '';
+  }
+  return navn || '';
+}
+
+function planValgBar(){
+  const n = planValgt.size;
+  if(!n) return '';
+  /* Hvor mange af dem har en farve sat i hånden? Det afgør, om
+     «Fjern farven» overhovedet er noget at tilbyde. */
+  let egne = 0;
+  planValgt.forEach(ref => { const l = planLinje(ref); if(l && l.p.farve) egne++; });
+  return `<div class="valgbar" id="valgbar">
+    <span class="vbtal">${n} linje${n === 1 ? '' : 'r'} valgt</span>
+    <span class="vbfarver">${planValgPalet().map(c =>
+      `<button class="vbsw" data-vbfarve="${c}" style="background:${c}"
+         title="Giv de valgte linjer denne farve"></button>`).join('')}</span>
+    <label class="vbegen" title="Vælg en anden farve">
+      <input type="color" data-vbegen="1" value="#2D6CA8"><span>Egen</span></label>
+    <input class="vbnavn" data-vbnavn="1" placeholder="navn (valgfrit)"
+      title="Står i forklaringen over planen, fx «Retur fra host»"
+      value="${esc(planValgNavn())}">
+    ${egne ? `<button class="sharebtn" data-vbryd="1"
+      title="Lad ordlisten bestemme farven igen">Fjern farven</button>` : ''}
+    <button class="sharebtn" data-vbluk="1">Ryd valget</button>
+  </div>`;
+}
+
 /* Træk i en fane for at flytte den. Pointer-hændelser, ikke
    HTML5-træk: så virker det med mus, med en finger og med en
    pen, og vi kan selv bestemme, hvornår et træk er et træk.
@@ -5882,7 +6036,9 @@ function drawPlan(){
     <span class="rs" data-devrs="${dv.id}" title="Træk for at gøre kortet bredere eller smallere"></span>
   </div>`;
  });
+ document.body.classList.toggle('harvalg', planValgt.size > 0);
  h+=`</div>
+  ${planValgBar()}
   <datalist id="freqtyper">${FREQTYPER.map(t=>`<option value="${t}">`).join('')}</datalist>`;
 
  /* området med på beholderen, så fx kameraplanen kan have bredere nummerfelt */
@@ -8016,8 +8172,10 @@ const FREQTYPER=['Håndholdt','Bodypack','IEM','Reserve','Talkback','Kamera'];
 function freqRad(dv,p,i){
   const kl=[p.label?'set':'', fresh(p)?'fresh':'', (p.label&&p.patched&&p.checked)?'ok':''].join(' ');
   const fs=planLinjeStil('freq',dv,p,'ins');
-  return `<div class="port freq ${kl}" data-port="${dv.id}|ins|${p.id}"
+  const ref=dv.id+'|ins|'+p.id;
+  return `<div class="port freq ${kl} ${planValgt.has(ref)?'valgt':''}" data-port="${ref}"
       ${fs.attr} style="${fs.stil}">
+    <button class="ptag" data-pvaelg="${ref}" title="Vælg linjen · shift for flere"></button>
     <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|ins|${p.id}" title="Kanal eller nummer på senderen">
     <input class="pfreq" value="${esc(p.freq||'')}" placeholder="MHz" inputmode="decimal"
            data-pfreq="${dv.id}|ins|${p.id}" title="Frekvens i MHz">
@@ -8079,9 +8237,11 @@ function kamRad(dv,p,udgaaet){
      sine linjer for sig, og uden det her ville den være den ene
      plan uden farver — og så tror man, de ikke virker. */
   const fs=planLinjeStil('kam',dv,p,'ins');
-  return `<div class="port kam ${kl}" data-port="${dv.id}|ins|${p.id}"
+  const ref=dv.id+'|ins|'+p.id;
+  return `<div class="port kam ${kl} ${planValgt.has(ref)?'valgt':''}" data-port="${ref}"
       ${fs.attr} style="${fs.stil}"
       ${udgaaet?'title="Udgår, fordi AES-parret er i brug på kanal 3 og 4"':''}>
+    <button class="ptag" data-pvaelg="${ref}" title="Vælg linjen · shift for flere"></button>
     <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|ins|${p.id}" title="Kanalnummer">
     <button class="kamtype ${aes?'aes':''}" data-kamtype="${dv.id}|ins|${p.id}"
       title="Klik for at skifte mellem mic/line og AES">${aes?'AES':'mic/line'}</button>
@@ -8631,11 +8791,14 @@ function portList(dv,side,title){
      <span class="ph-c" title="Patchet">P</span><span class="ph-c" title="Tjekket">T</span>
      ${planDom==='video'?'<span class="ph-a"></span>':''}
      <span class="ph-by"></span><span class="ph-x"></span></div>
-   ${arr.map(p=>{ const fs=planLinjeStil(planDom,dv,p,side); return `
-     <div class="port ${p.label?'set':''} ${fresh(p)?'fresh':''} ${p.label&&p.patched&&p.checked?'ok':''}"
+   ${arr.map(p=>{ const fs=planLinjeStil(planDom,dv,p,side);
+       const ref=dv.id+'|'+side+'|'+p.id; return `
+     <div class="port ${p.label?'set':''} ${fresh(p)?'fresh':''} ${p.label&&p.patched&&p.checked?'ok':''} ${planValgt.has(ref)?'valgt':''}"
           ${fs.attr}
           style="${fs.stil}${fresh(p)?`--ret:${retFarveNu[p.by||'?']||RET_FARVER[0]}`:''}"
-          data-port="${dv.id}|${side}|${p.id}">
+          data-port="${ref}">
+       <button class="ptag" data-pvaelg="${ref}"
+         title="Vælg linjen · shift for flere på én gang"></button>
        <input class="pnum" value="${esc(p.n)}" data-pnum="${dv.id}|${side}|${p.id}">
        ${planLabelFelt(planDom,dv,p,side)}
        ${p.label?`
@@ -8681,9 +8844,33 @@ function bindPlan(){
  };
 
  el2.querySelectorAll('[data-dom]').forEach(b=>b.onclick=()=>{
+   /* Valget hører til den plan, man står på. Tager man det med
+      over på en anden, peger det på linjer, man ikke kan se. */
+   planValgRyd();
    planDom=b.dataset.dom; gemView(); drawPlan();
  });
  planDomTraek(el2);
+
+ /* Vælg linjer. Et almindeligt klik slår den enkelte til og fra;
+    shift tager alt mellem den, man greb sidst, og den her. */
+ el2.querySelectorAll('[data-pvaelg]').forEach(b=>b.addEventListener('click',e=>{
+   e.preventDefault(); e.stopPropagation();
+   planValgKlik(b.dataset.pvaelg, e.shiftKey);
+ }));
+ el2.querySelectorAll('[data-vbfarve]').forEach(b=>b.onclick=()=>planValgFarve(b.dataset.vbfarve));
+ const vbe=el2.querySelector('[data-vbegen]');
+ if(vbe)vbe.onchange=()=>planValgFarve(vbe.value);
+ /* Navnet alene, uden at farven skiftes: man kan have sat farven
+    først og først bagefter fundet ud af, hvad den hedder. */
+ const vbn=el2.querySelector('[data-vbnavn]');
+ if(vbn)vbn.onchange=()=>{
+   const f=[...planValgt].map(r=>{const l=planLinje(r);return l&&l.p.farve}).find(Boolean);
+   if(f)planValgFarve(f, vbn.value.trim());
+ };
+ const vbr=el2.querySelector('[data-vbryd]');
+ if(vbr)vbr.onclick=()=>planValgFarve(null);
+ const vbl=el2.querySelector('[data-vbluk]');
+ if(vbl)vbl.onclick=()=>{ planValgRyd(); drawPlan() };
  const dn=el2.querySelector('[data-domnul]');
  if(dn)dn.onclick=()=>planDomNulstil();
  const seen=el2.querySelector('[data-seen]'); if(seen)seen.onclick=markSeen;
@@ -9692,7 +9879,7 @@ function gemtValg(){
   return o&&o.aftryk===skaermAftryk() ? o.valg : null;
  }catch(e){return null}
 }
-const SF_VERSION='2026.11.26-d';
+const SF_VERSION='2026.11.26-e';
 /* Versionen skal kunne ses uden at åbne konsollen. Den er blevet gættet
    forkert fire gange på en uge, fordi en gammel fil lå på serveren og
    lignede den nye til forveksling. Nu står den ved logoet. */
@@ -10564,6 +10751,15 @@ function sheetPort(ref){
     snap();p.patched=!p.patched;p.pby=p.patched?meName():'';touch(p);drawPlan()}},
   {ikon:p.checked?'☑':'☐',tekst:'Tjekket',vaerdi:p.cby||'',gør:()=>{
     snap();p.checked=!p.checked;p.cby=p.checked?meName():'';touch(p);drawPlan()}},
+  {skil:1},
+  /* På telefonen er bjælken til venstre smal at ramme. Her er
+     vejen ind til det samme: linjen vælges, og farvebåndet
+     kommer frem nederst. */
+  {ikon:'◧',tekst:p.farve?'Skift farven på linjen':'Giv linjen en farve',
+   under:p.farve?'sat i hånden · '+p.farve:'ellers bestemmer ordlisten',
+   gør:()=>{ planValgt.clear(); planValgt.add(ref); planValgAnker=ref; drawPlan() }},
+  ...(p.farve?[{ikon:'⟲',tekst:'Lad ordlisten bestemme igen',
+   gør:()=>{ snap(); delete p.farve; delete p.farvenavn; touch(p); drawPlan() }}]:[]),
   {skil:1},
   {ikon:'⤒',tekst:'Indsæt linje ovenover',gør:()=>{
     snap();
@@ -18469,6 +18665,14 @@ document.getElementById('sideknap').onclick=()=>
  if(o.v && kendte.indexOf(o.v)>=0 && o.v!==view) setView(o.v);
  else if(o.d && view==='plan') drawPlan();
 })();
+
+/* Esc rydder valget i planen. Det er den samme tast, der lukker
+   et vindue — man skal ikke lære en ny for at slippe ud. */
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(document.getElementById('modal').classList.contains('on'))return;
+ if(view==='plan'&&planValgt.size){ planValgRyd(); drawPlan() }
+},true);
 
 document.getElementById('bMode').onclick=()=>setMode(!mobil,true);
 
