@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bestil live / gennemstilling</title>
+<link rel="stylesheet" href="bestil.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 id="title">Bestil live / gennemstilling</h1>
+  <p class="lead">Udfyld det I ved. Teknik sætter TX, mixminus og konference op og mailer det tilbage til jer.</p>
+
+  <form id="f" novalidate>
+    <div class="seg" id="type">
+      <button type="button" data-v="live" class="on">Live</button>
+      <button type="button" data-v="gennemstilling">Gennemstilling</button>
+    </div>
+
+    <label>Hvem skal være med?<textarea name="who" rows="2" maxlength="300" placeholder="fx Reporter Anne Hansen + gæst Peter Jensen" required></textarea></label>
+    <label>Hvor skal I være med fra?<input name="where" maxlength="200" placeholder="fx Christiansborg, Aarhus Stadion, Skype" required></label>
+    <label>Hvilken flade?<select name="flade" id="flade" required></select></label>
+
+    <div class="two">
+      <label>Dato<input name="date" type="date" required></label>
+      <label>Udsendelsen starter<input name="showStart" type="time" required></label>
+    </div>
+    <div class="two">
+      <label>Vi er med fra<input name="from" type="time" required></label>
+      <label>Til <small>(valgfri)</small><input name="to" type="time"></label>
+    </div>
+
+    <fieldset>
+      <legend>Redaktør (dig)</legend>
+      <div class="two">
+        <label>Navn<input name="obName" maxlength="80" autocomplete="name" required></label>
+        <label>Mail<input name="obMail" type="email" maxlength="254" autocomplete="email" required></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Produktionsleder <small>(får også bekræftelsen)</small></legend>
+      <div class="two">
+        <label>Navn<input name="plName" maxlength="80"></label>
+        <label>Mail<input name="plMail" type="email" maxlength="254"></label>
+      </div>
+    </fieldset>
+    <label>Bemærkning <small>(valgfri)</small><textarea name="note" rows="3" maxlength="1500" placeholder="fx telefonnummer på reporteren, kamera/mobil, skal kunne høre studiet …"></textarea></label>
+    <!-- fælde til robotter: mennesker ser ikke feltet -->
+    <label class="hp" aria-hidden="true">Hjemmeside<input name="website" tabindex="-1" autocomplete="off"></label>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" id="go" type="submit">Send bestilling</button>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <h2>Tak – bestillingen er sendt ✓</h2>
+    <p>I får en mail nu, og en til, når teknik har sat den op med TX, mixminus og konference.</p>
+    <button class="go ghost" id="again" type="button">Bestil en til</button>
+  </div>
+  <div id="dead" class="done" hidden><h2>Linket virker ikke</h2><p>Bed teknik om et nyt link.</p></div>
+</main>
+<script src="config.js"></script>
+<script src="bestil.js"></script>
+</body>
+</html>
