@@ -6,31 +6,30 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Bestil live / gennemstilling</title>
-<link rel="stylesheet" href="bestil.css">
+<title>Bestil live</title>
+<link rel="stylesheet" href="bestil.css?v=3">
 </head>
 <body>
 <main class="wrap">
-  <h1 id="title">Bestil live / gennemstilling</h1>
+  <h1 id="title">Bestil live</h1>
   <p class="lead">Udfyld det I ved. Teknik sætter TX, mixminus og konference op og mailer det tilbage til jer.</p>
 
   <form id="f" novalidate>
-    <div class="seg" id="type">
-      <button type="button" data-v="live" class="on">Live</button>
-      <button type="button" data-v="gennemstilling">Gennemstilling</button>
-    </div>
-
     <label>Hvem skal være med?<textarea name="who" rows="2" maxlength="300" placeholder="fx Reporter Anne Hansen + gæst Peter Jensen" required></textarea></label>
     <label>Hvor skal I være med fra?<input name="where" maxlength="200" placeholder="fx Christiansborg, Aarhus Stadion, Skype" required></label>
     <label>Hvilken flade?<select name="flade" id="flade" required></select></label>
 
-    <div class="two">
-      <label>Dato<input name="date" type="date" required></label>
-      <label>Udsendelsen starter<input name="showStart" type="time" required></label>
+    <div class="tzbox" id="tzbox" hidden>
+      <span class="tzq">Hvilken tid skriver du tiderne i?</span>
+      <div class="seg" id="tz"></div>
     </div>
     <div class="two">
-      <label>Vi er med fra<input name="from" type="time" required></label>
-      <label>Til <small>(valgfri)</small><input name="to" type="time"></label>
+      <label>Dato<input name="date" type="date" required></label>
+      <label>Udsendelsen starter<input name="showStart" type="time" required><small class="conv" data-conv="showStart"></small></label>
+    </div>
+    <div class="two">
+      <label>Vi er med fra<input name="from" type="time" required><small class="conv" data-conv="from"></small></label>
+      <label>Til <small>(valgfri)</small><input name="to" type="time"><small class="conv" data-conv="to"></small></label>
     </div>
 
     <fieldset>
@@ -62,7 +61,7 @@
   </div>
   <div id="dead" class="done" hidden><h2>Linket virker ikke</h2><p>Bed teknik om et nyt link.</p></div>
 </main>
-<script src="config.js"></script>
-<script src="bestil.js"></script>
+<script src="config.js?v=3"></script>
+<script src="bestil.js?v=3"></script>
 </body>
 </html>
