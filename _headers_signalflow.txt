@@ -1,0 +1,62 @@
+# ════════════════════════════════════════════════════════════════
+#  SIKKERHEDSHEADERE · signalflow.bjarkesoegaard.dk
+#  Cloudflare Pages læser denne fil. Den skal ligge i roden af
+#  repoet, ved siden af index.html, og hedde præcis _headers
+#  (med understreg, uden filendelse).
+#
+#  ── HVORFOR FILEN FINDES ────────────────────────────────────
+#  Programmet har sin egen CSP i et <meta>-mærke, og den har
+#  virket hele tiden. Men ét direktiv kan IKKE stå i en meta:
+#  frame-ancestors. Derfor har adgang.html hidtil haft et stykke
+#  JavaScript øverst, der bryder ud af en ramme — og JavaScript
+#  kan slås fra. Som header kan reglen ikke slås fra.
+#
+#  ── TO POLITIKKER PÅ ÉN SIDE ────────────────────────────────
+#  Står der både en CSP i filen og en i headeren, OVERSKRIVER
+#  den ene ikke den anden: browseren håndhæver BEGGE, og noget
+#  skal være tilladt i begge for at slippe igennem. Derfor står
+#  der her det samme som i filen, plus frame-ancestors. Skriver
+#  man mindre her, bliver det ikke lempeligere — det bliver
+#  strammere, og så holder siden op med at virke.
+#
+#  Rettes connect-src i programmet, skal den rettes HER OGSÅ.
+# ════════════════════════════════════════════════════════════════
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  # Kun https, i et år. Browseren HUSKER den, og en forkert
+  # opsætning er svær at fortryde — lad den stå til sidst, når
+  # adressen er afprøvet og virker.
+  Strict-Transport-Security: max-age=31536000
+
+# ── SignalFlow selv ──────────────────────────────────────────
+#  frame-ancestors 'self': siden må godt ligge i en ramme på sin
+#  egen adresse, men ikke på et fremmed websted.
+/
+  Content-Security-Policy: default-src 'none'; connect-src 'self' https://oqfwegzondrsvdbneury.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+
+/index.html
+  Content-Security-Policy: default-src 'none'; connect-src 'self' https://oqfwegzondrsvdbneury.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+
+# ── Adgangssiden ─────────────────────────────────────────────
+#  Her er den strammere end alle andre steder, og med vilje. Det
+#  er siden, hvor folk sætter deres kodeord, og den bærer en
+#  engangsnøgle i adressen. Den må ALDRIG ligge i en ramme — så
+#  frame-ancestors 'none', ikke 'self'.
+#
+#  Hasherne er de samme som i filens egen meta. Rettes der ét tegn
+#  i sidens <style> eller <script>, passer de ikke længere, og
+#  siden holder op med at virke. Kør genberegn.py og ret BEGGE
+#  steder.
+/adgang.html
+  Content-Security-Policy: default-src 'none'; connect-src https://oqfwegzondrsvdbneury.supabase.co; style-src 'sha256-vzZpmYc8ABueQ+XsPufFbAjLPNQ0vHVy/Dcw7jH/1HI='; script-src 'sha256-bgh3F4UbLrjAKIng+kkjj/8aF0CZosvvl6Xfp961g6k='; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  # En engangsnøgle i adressen må ikke ende i nogens søgemaskine
+  # eller i et mellemlager.
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
